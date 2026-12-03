@@ -140,7 +140,7 @@ function Recommendations({ turn, change, openBag, updateKit }) {
   );
 }
 
-const quickStarters = ['Gelo e carvão, rapidinho', 'Algo sem álcool'];
+const quickStarters = ['Gelo e carvão, rapidinho', 'Algo sem álcool', 'Pesquisar vinhos na web'];
 const SpeechInput = window.SpeechRecognition || window.webkitSpeechRecognition;
 
 export default function Chat({
@@ -256,6 +256,17 @@ export default function Chat({
                     <b>Zé IA</b>
                   </div>
                   <p>{turn.text}</p>
+                  {turn.web?.length > 0 && (
+                    <section className="web-results">
+                      <Products
+                        title={
+                          turn.web.length === 1 ? 'Uma opção na web' : turn.web.length + ' opções na web'
+                        }
+                        items={turn.web}
+                      />
+                      <p>Confira preço e disponibilidade na loja. A sacola do Zé é só para itens locais.</p>
+                    </section>
+                  )}
                   <Recommendations updateKit={updateKit} turn={turn} change={change} openBag={openBag} />
                 </article>
               )
@@ -263,7 +274,7 @@ export default function Chat({
             {busy && (
               <div className="waiting" role="status">
                 <span className="spinner" />
-                Consultando o catálogo…
+                Buscando opções pra você…
               </div>
             )}
             {error && (

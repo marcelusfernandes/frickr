@@ -17,7 +17,15 @@ function modelHistory(turn) {
         .map(({ id, quantity }) => quantity + ' × ' + products.get(id)?.name)
         .join(', ');
   }
-  return { role: turn.role, content };
+  if (turn.web?.length) {
+    const previous = turn.web.map(({ name, store, price, detail }, index) =>
+      [index + 1, name, store, price == null ? 'preço não confirmado' : price + ' centavos', detail].join(
+        ' | '
+      )
+    );
+    content += '\nOpções da web na ordem exibida:\n' + previous.join('\n');
+  }
+  return { role: turn.role, content: content.slice(0, 4096) };
 }
 
 export default function App() {

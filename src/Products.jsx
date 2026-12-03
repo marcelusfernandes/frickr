@@ -2,13 +2,12 @@ import React from 'react';
 import {
   Carousel,
   CarouselContent,
-  CarouselItem,
   CarouselNext,
   CarouselPrevious,
   CarouselViewport,
 } from '@ui-sdk/react/carousel';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { money } from './shopping.js';
+import ProductCard from './ProductCard.jsx';
 
 export default function Products({ title, items, onAdd }) {
   return (
@@ -25,20 +24,7 @@ export default function Products({ title, items, onAdd }) {
       <CarouselViewport className="rail">
         <CarouselContent className="product-track">
           {items.map((product) => (
-            <CarouselItem key={product.id} className="product-tile" aria-label={product.name}>
-              <div className={'product-art art-' + product.id}>
-                <img src={product.image} alt="" />
-                <button
-                  className="add-item"
-                  aria-label={'Adicionar ' + product.name}
-                  onClick={() => onAdd(product.id)}
-                >
-                  <img alt="" src="/assets/plus.svg" />
-                </button>
-              </div>
-              <b>{money(product.price)}</b>
-              <span>{product.name}</span>
-            </CarouselItem>
+            <ProductCard key={product.url ?? product.id} product={product} onAdd={onAdd} />
           ))}
         </CarouselContent>
       </CarouselViewport>

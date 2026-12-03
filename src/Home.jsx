@@ -114,7 +114,7 @@ export default function Home({ onChat, onBag, bagCount, bagTotal, onAdd }) {
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              if (term) onChat(term);
+              if (term) onChat('Pesquise na web: ' + term);
             }}
           >
             <Search size={21} />
@@ -122,6 +122,7 @@ export default function Home({ onChat, onBag, bagCount, bagTotal, onAdd }) {
               type="search"
               aria-label="Buscar produtos"
               ref={search}
+              maxLength={1450}
               value={query}
               placeholder="Busque por..."
               onChange={(e) => {
@@ -140,12 +141,12 @@ export default function Home({ onChat, onBag, bagCount, bagTotal, onAdd }) {
         {term ? (
           <>
             {matches.length ? (
-              <Products key={term} title="Resultados da busca" items={matches} onAdd={onAdd} />
+              <Products key={term} title="No catálogo local" items={matches} onAdd={onAdd} />
             ) : (
-              <p className="empty">Nenhum produto encontrado.</p>
+              <p className="empty">Nenhum resultado no catálogo local.</p>
             )}
-            <button className="ask-search" onClick={() => onChat(term)}>
-              Perguntar ao Zé sobre “{term}”
+            <button className="ask-search" onClick={() => onChat('Pesquise na web: ' + term)}>
+              Pesquisar “{term}” na web com o Zé
             </button>
           </>
         ) : (
