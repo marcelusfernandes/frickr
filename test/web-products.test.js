@@ -40,7 +40,7 @@ test('web cards use links and matching BRL amounts from this search, separate fr
       price: 6990,
       store: 'example.com',
       detail: '750 ml',
-      image: 'https://images.openai.com/example.png',
+      image: null,
     },
   ]);
 });

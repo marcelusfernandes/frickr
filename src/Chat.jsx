@@ -264,7 +264,7 @@ export default function Chat({
                         }
                         items={turn.web}
                       />
-                      <p>Confira preço e disponibilidade na loja. A sacola do Zé é só para itens locais.</p>
+                      <p>Os preços podem variar por CEP e promoção. Confira na loja antes de comprar.</p>
                     </section>
                   )}
                   <Recommendations updateKit={updateKit} turn={turn} change={change} openBag={openBag} />
