@@ -19,7 +19,9 @@
     "rebase": true
   },
   "checks": {
-    "test": ""
+    "install": "npm ci",
+    "test": "npm test",
+    "build": "npm run build"
   },
   "layers": {
     "merge": false,
