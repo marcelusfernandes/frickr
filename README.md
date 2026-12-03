@@ -1,0 +1,3 @@
+# frickr
+
+Bootstrapped by Relentless.
