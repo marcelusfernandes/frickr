@@ -47,11 +47,11 @@ This repo uses the **Relentless** agent plugin. Do **not** vendor plugin `agents
 ## Project checks (from `.relentless/config.json`; stack: **repo**)
 | Step | Command |
 |------|---------|
-| install | `(none)` |
+| install | `npm ci` |
 | lint | `(none)` |
 | typecheck | `(none)` |
-| test | `(none)` |
-| build | `(none)` |
+| test | `npm test` |
+| build | `npm run build` |
 
 ## Harness
 Configured for: **codex**
