@@ -178,3 +178,27 @@ form:focus-within { box-shadow: 0 0 0 1px #333; }
   .ze-avatar.large { width: 48px; height: 48px; margin-bottom: 8px; }
   .starter { min-height: 116px; }
 }
+
+/* Ofertas de outras lojas */
+.web-tile { flex: 0 0 min(232px, 76%); min-width: 0; display: flex; }
+.web-offer { display: flex; flex-direction: column; width: 100%; gap: 8px; padding: 12px; border: 1px solid var(--line); border-radius: 16px; }
+.offer-image { display: grid; place-items: center; height: 112px; border-radius: 10px; overflow: hidden; background: var(--mist); }
+.offer-image img { width: 100%; height: 112px; object-fit: contain; mix-blend-mode: multiply; }
+.offer-store, .visit-store { display: flex; align-items: center; gap: 6px; }
+.offer-store { font-size: 12px; color: var(--muted); }
+.web-offer h4 { margin: 0; line-height: 20px; font-size: 16px; }
+.offer-detail { font-size: 14px; line-height: 19px; color: #484848; }
+.web-offer strong { margin-top: auto; padding-top: 4px; font-size: 15px; }
+.visit-store { background: var(--sun); justify-content: center; min-height: 42px; border-radius: 12px; font-size: 14px; font-weight: 600; text-decoration: none; color: inherit; }
+.web-results > p { margin-top: 10px; color: var(--muted); font-size: 12px; line-height: 16px; }
+.product-track:has(.offer-image) .web-offer:not(:has(.offer-image)) .offer-store {
+  height: 112px;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--mist);
+  padding-inline: 8px;
+  text-align: center;
+}
+.product-track:has(.offer-image) .web-offer:not(:has(.offer-image)) .offer-store svg { width: 30px; height: 30px; }
+.web-tile:only-child { flex-basis: 100%; }
