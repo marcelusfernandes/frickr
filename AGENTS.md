@@ -38,7 +38,7 @@ This repo uses the **Relentless** agent plugin. Do **not** vendor plugin `agents
 - Exactly one `state:*` (swap with `set-state.sh`)
 - Exactly one type: `bug` | `enhancement` | `documentation` | `investigation` | `epic`
 - `human:pending` / `human:decided` — never bare-remove pending; use `/decide`
-- Merge override: `merge:auto` | `merge:human` (default for this repo: **human**). `merge:auto` has no effect while `layers.merge` is off.
+- Merge override: `merge:auto` | `merge:human` (default for this repo: **auto**). `merge:auto` has no effect while `layers.merge` is off.
 
 ## Authorship markers
 - Agent comments: leading 🤖 + `<!-- relentless:author=agent -->`

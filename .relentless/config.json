@@ -1,6 +1,6 @@
 {
   "decider": {
-    "name": "marcelusfernandes",
+    "name": "Marcelus Fernandes",
     "github": "marcelusfernandes"
   },
   "workers": {
@@ -9,7 +9,7 @@
     }
   },
   "merge": {
-    "default": "human",
+    "default": "auto",
     "allow_issue_override": true
   },
   "base": "main",
