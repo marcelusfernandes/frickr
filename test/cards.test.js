@@ -28,4 +28,5 @@ test('the SDK shelf separates local bag actions and external links', async (t) =
   assert.match(external, /Consultar preço/);
   assert.doesNotMatch(external, /add-item|R\$/);
   assert.match(render({ ...product, price: 4990 }), /49,90/);
+  assert.match(render({ ...product, price: 799, from: true }), /A partir de R\$.*7,99/);
 });

@@ -27,9 +27,16 @@ O servidor do Vite atende `POST /api/chat` apenas em loopback. O Codex recebe o 
 
 ## Pesquisa na web
 
-Digite na busca da loja e pressione Enter para pesquisar na web, ou peça no chat “Pesquise vinhos tintos brasileiros para acompanhar massa”. Os cards mostram o domínio de origem, o produto, uma descrição e a miniatura quando disponível. Use **Ver na loja** para abrir o link em outra aba. Você pode continuar com “Quero um parecido com o segundo”. O Zé pode consultar fontes públicas em qualquer domínio, inclusive para produtos fora do catálogo ou para refinar uma pesquisa anterior. Termos de pesquisa podem ser enviados ao serviço de busca. A resposta da web pode demorar mais que uma sugestão local.
+Digite na busca da loja e pressione Enter para pesquisar na web, ou peça no chat “Pesquise vinhos tintos brasileiros para acompanhar massa”. Os cards mostram o domínio de origem, o produto, uma descrição e a foto do produto quando disponível. Use **Ver na loja** para abrir o link em outra aba. Você pode continuar com “Quero um parecido com o segundo”. O Zé pode consultar fontes públicas em qualquer domínio, inclusive para produtos fora do catálogo ou para refinar uma pesquisa anterior. Termos de pesquisa podem ser enviados ao serviço de busca. A resposta da web pode demorar mais que uma sugestão local.
 
-A rota vincula cada opção externa a uma fonte presente nos eventos de busca do Codex dessa execução. Aceita somente páginas HTTPS. O preço em reais deve coincidir com um valor encontrado no título ou trecho retornado pela busca. Caso contrário, o preço fica em aberto. O valor pode mudar conforme data, região e condição de pagamento. Itens externos não são incluídos nos totais da sacola simulada.
+Para comparar ofertas, peça “Pesquise Sucrilhos Original 240 g no Mambo, Carrefour e Pão de Açúcar”. O servidor consulta em paralelo até seis páginas HTTPS encontradas pelo Codex. Lê os dados públicos de produto e oferta em JSON-LD, sem API comercial, login ou navegador automatizado. A etapa de leitura tem um limite compartilhado de 3,5 segundos e de 2 MB de HTML descompactado por página. Esse tempo se soma ao da pesquisa do Codex.
+
+- O card usa a imagem do próprio produto. A miniatura da busca pode ser o logotipo da loja e é descartada.
+- O preço em reais vem da oferta publicada pela loja. Faixas mostram **A partir de**. Uma página incompatível com o produto ou uma oferta indisponível não confirma preço.
+- Quando a página não traz dados estruturados ou não responde, só usamos um preço sugerido se ele aparece no título ou trecho da própria fonte. Sem evidência, aparece **Consultar preço**. Os itens sem preço ficam por último.
+- As lojas podem alterar valores conforme CEP, promoção, forma de pagamento e disponibilidade. Não consultamos frete ou preço personalizado. Os itens externos não entram na sacola simulada.
+
+A [investigação #10](https://github.com/marcelusfernandes/frickr/issues/10) registra a comparação com o Google Shopping e as limitações da amostra.
 
 ## Verificação
 

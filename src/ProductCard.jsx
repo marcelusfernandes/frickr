@@ -19,7 +19,11 @@ function WebOffer({ product }) {
       </small>
       <h4>{product.name}</h4>
       {product.detail && <div className="offer-detail">{product.detail}</div>}
-      <strong>{product.price == null ? 'Consultar preço' : money(product.price)}</strong>
+      <strong className={product.price == null ? 'unknown-price' : undefined}>
+        {product.price == null
+          ? 'Consultar preço'
+          : (product.from ? 'A partir de ' : '') + money(product.price)}
+      </strong>
       <Button
         className="visit-store"
         render={<a href={product.url} target="_blank" rel="noopener noreferrer" />}

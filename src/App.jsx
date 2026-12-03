@@ -18,10 +18,14 @@ function modelHistory(turn) {
         .join(', ');
   }
   if (turn.web?.length) {
-    const previous = turn.web.map(({ name, store, price, detail }, index) =>
-      [index + 1, name, store, price == null ? 'preço não confirmado' : price + ' centavos', detail].join(
-        ' | '
-      )
+    const previous = turn.web.map(({ name, store, price, detail, from }, index) =>
+      [
+        index + 1,
+        name,
+        store,
+        price == null ? 'preço não confirmado' : (from ? 'a partir de ' : '') + price + ' centavos',
+        detail,
+      ].join(' | ')
     );
     content += '\nOpções da web na ordem exibida:\n' + previous.join('\n');
   }
